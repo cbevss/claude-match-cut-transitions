@@ -1,0 +1,50 @@
+{
+  "title": "Lowtide Coffee, 20 second spot",
+  "delivery": {"width": 1920, "height": 1080, "fps": 24},
+  "limits": {"max_upscale": 1.15, "max_reposition_fraction": 0.08},
+  "pairs": [
+    {
+      "id": "M01",
+      "type": "graphic",
+      "reason": "The alarm clock face becomes the top of the first cup: waking and drinking are the same circle.",
+      "a": {"shot": "S02", "subject": "clock face, top down", "direction": "none",
+            "frame": {"x": 0.5, "y": 0.5, "height": 0.55},
+            "camera": {"focal_mm": 85, "sensor_height_mm": 14.0, "subject_height_m": 0.11}},
+      "b": {"shot": "S03", "subject": "cup rim, top down", "direction": "none",
+            "frame": {"x": 0.5, "y": 0.5, "height": 0.52},
+            "camera": {"focal_mm": 85, "sensor_height_mm": 14.0, "subject_height_m": 0.085}},
+      "out_event": "second hand reaches 12",
+      "in_event": "crema settled, no hands in frame",
+      "advance_frames": 1,
+      "fallback": "Six-frame dissolve on the same framing."
+    },
+    {
+      "id": "M02",
+      "type": "action",
+      "reason": "The pour starts in the kitchen and lands at the harbour kiosk, so the ritual travels with her.",
+      "a": {"shot": "S07", "subject": "kettle spout and stream", "direction": "down",
+            "frame": {"x": 0.56, "y": 0.42, "height": 0.6},
+            "camera": {"focal_mm": 50, "sensor_height_mm": 14.0, "subject_height_m": 0.3}},
+      "b": {"shot": "S08", "subject": "kiosk kettle and stream", "direction": "down",
+            "frame": {"x": 0.55, "y": 0.43, "height": 0.57},
+            "camera": {"focal_mm": 50, "sensor_height_mm": 14.0, "subject_height_m": 0.3}},
+      "out_event": "8 frames after the stream appears",
+      "in_event": "stream already falling",
+      "advance_frames": 1,
+      "fallback": "Cut on the kettle touching the counter instead."
+    },
+    {
+      "id": "M03",
+      "type": "movement",
+      "reason": "Steam rising carries the eye up into the gull lifting off the pier.",
+      "a": {"shot": "S11", "subject": "steam plume", "direction": "up",
+            "frame": {"x": 0.62, "y": 0.45, "height": 0.4}},
+      "b": {"shot": "S12", "subject": "gull", "direction": "up",
+            "frame": {"x": 0.6, "y": 0.5, "height": 0.36}, "oversample": 2.0},
+      "out_event": "plume at full height, still climbing",
+      "in_event": "second wing beat",
+      "advance_frames": 1,
+      "fallback": "Hard cut on the beat with no match claimed."
+    }
+  ]
+}
